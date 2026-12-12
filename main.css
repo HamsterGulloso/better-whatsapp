@@ -2,7 +2,7 @@
     --contact-bar-width: 90px;
     --leftmost-bar-width: 55px;
 }
-/* /html/body/div[1]/div/div = #app */
+
 @media screen and (max-width: 747px) {
     /* limit page size */
     body {
@@ -12,9 +12,7 @@
     }
 
     /* limit bar size */
-    /* /html/body/div[1]/div/div/div[1]/div/div[3]/div/div[3] */
     #app > div:nth-of-type(1) > div > div:nth-of-type(3) > div > div:nth-of-type(3) {
-    /* #app > div > div:nth-of-type(3) > div > div:nth-of-type(3) { */
         max-width: var(--contact-bar-width) !important;
 
     }
@@ -25,7 +23,7 @@
     }
 
     /* hide header */
-    #app > div > div:nth-of-type(3) > div:nth-of-type(3) > header {
+    #app > div > div > div:nth-of-type(3) > div > div:nth-of-type(3) > header {
         display: none !important;
     }
 
@@ -35,16 +33,19 @@
         max-width: var(--leftmost-bar-width) !important;
     }
 
-    #side > div._ak9t{
+    /* Hiding search field */
+    #side > div:nth-child(1) {
         display: none !important;
     }
 
+    /* Hide the chat filter options */
     #side > div:nth-child(2) {
-        display: none !important;
+        display: none !important
     }
 
+    /* Fix the position of the message couter */
     #pane-side > div:nth-child(1) > div > div > div > div > div > div > div > div > div > span:nth-child(1) > div > span {
-        transform: translate(-36px,0) !important;
+        transform: translate(-120%, -100%) !important;
     }
 
     /* Enlarging the status bar */
@@ -58,7 +59,7 @@
 
     /* hiding status panel */
     #app > div > div:nth-of-type(3) > div > div:nth-of-type(2) > div:nth-of-type(2){
-        display: none
+        display: none !important
     }
 
     /* Chat segment fixed */
